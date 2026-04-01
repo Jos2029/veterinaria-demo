@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VetVida — Veterinaria Moderna</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-900: #0d3d2a;
+      --green-700: #166534;
+      --green-500: #22c55e;
+      --green-100: #dcfce7;
+      --green-50:  #f0fdf4;
+      --blue-600:  #2563eb;
+      --white:     #ffffff;
+      --gray-50:   #f9fafb;
+      --gray-100:  #f3f4f6;
+      --gray-200:  #e5e7eb;
+      --gray-500:  #6b7280;
+      --gray-600:  #4b5563;
+      --gray-800:  #1f2937;
+      --whatsapp:  #25d366;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,.06);
+      --shadow-md: 0 4px 20px rgba(0,0,0,.08);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,.12);
+      --radius:    14px;
+      --radius-sm: 8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--gray-800);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4 { font-family: 'Fraunces', serif; line-height: 1.2; }
+    a { text-decoration: none; color: inherit; }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--green-900);
+      color: rgba(255,255,255,.75);
+      font-size: .8rem;
+      padding: 8px 24px;
+      display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+    }
+    .topbar span { display: flex; align-items: center; gap: 6px; }
+    .topbar strong { color: white; }
+    .topbar a { color: white; font-weight: 600; }
+
+    /* NAVBAR */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .nav-brand {
+      font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 700;
+      color: var(--green-900); letter-spacing: -.01em;
+    }
+    .nav-brand em { color: var(--green-700); font-style: normal; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-phone { font-size: .88rem; font-weight: 500; color: var(--gray-600); }
+    .nav-phone a { color: var(--gray-800); font-weight: 600; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 20px; border-radius: 50px;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: .875rem;
+      cursor: pointer; border: none; transition: all .2s ease;
+      white-space: nowrap; letter-spacing: .01em;
+    }
+    .btn-primary { background: var(--green-700); color: var(--white); }
+    .btn-primary:hover { background: var(--green-900); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(22,101,52,.25); }
+    .btn-whatsapp { background: var(--whatsapp); color: var(--white); }
+    .btn-whatsapp:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--gray-600); border: 1.5px solid var(--gray-200); }
+    .btn-ghost:hover { border-color: var(--gray-400, #9ca3af); color: var(--gray-800); }
+    .btn-lg { padding: 13px 26px; font-size: .95rem; }
+    .btn-sm { padding: 7px 14px; font-size: .82rem; }
+
+    /* HERO */
+    .hero {
+      background: var(--green-50);
+      padding: 72px 24px 88px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 50%; height: 100%;
+      background: linear-gradient(to left, rgba(220,252,231,.6), transparent);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 700px; margin: 0 auto;
+      text-align: center; position: relative; z-index: 1;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: .78rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--green-700); margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5.5vw, 3.5rem);
+      color: var(--green-900); margin-bottom: 20px; line-height: 1.12;
+    }
+    .hero h1 em { color: var(--blue-600); font-style: italic; }
+    .hero p {
+      font-size: 1.05rem; color: var(--gray-600);
+      max-width: 500px; margin: 0 auto 36px; line-height: 1.75; font-weight: 300;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .hero-image-wrapper {
+      margin-top: 56px; border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow-lg); position: relative;
+    }
+    .hero-image-placeholder {
+      background: linear-gradient(160deg, #d1fae5 0%, #a7f3d0 100%);
+      height: 280px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; color: var(--green-700);
+    }
+    .hero-image-placeholder svg { opacity: .35; }
+    .hero-image-placeholder p { font-size: .82rem; opacity: .6; font-style: italic; max-width: 300px; text-align: center; }
+    .floating-badge {
+      position: absolute; bottom: 16px; left: 16px;
+      background: white; border-radius: var(--radius-sm);
+      padding: 9px 14px; box-shadow: var(--shadow-md);
+      display: flex; align-items: center; gap: 8px;
+      font-size: .82rem; font-weight: 600; color: var(--green-900);
+    }
+    .dot { width: 7px; height: 7px; background: var(--green-500); border-radius: 50%; animation: pulse 1.8s infinite; flex-shrink: 0; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.5)} }
+
+    /* SECTION COMMONS */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 960px; margin: 0 auto; }
+    .section-label {
+      display: inline-block;
+      font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--green-700); margin-bottom: 10px;
+    }
+    .section-title { font-size: clamp(1.6rem, 3.5vw, 2.3rem); color: var(--green-900); margin-bottom: 14px; }
+    .section-sub { font-size: .97rem; color: var(--gray-500); max-width: 520px; line-height: 1.75; font-weight: 300; }
+
+    /* SERVICES */
+    .services { background: var(--gray-50); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px; margin-top: 44px;
+    }
+    .service-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 28px 24px; border: 1px solid var(--gray-200);
+      transition: box-shadow .2s, border-color .2s, transform .2s;
+    }
+    .service-card:hover {
+      transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--green-100);
+    }
+    .service-num {
+      font-family: 'Fraunces', serif; font-size: .82rem; color: var(--gray-200);
+      font-weight: 700; letter-spacing: .05em; margin-bottom: 16px; display: block;
+    }
+    .service-card h3 { font-size: 1rem; margin-bottom: 8px; color: var(--green-900); }
+    .service-card p { font-size: .86rem; color: var(--gray-500); line-height: 1.65; }
+    .service-pill {
+      display: inline-block; margin-top: 14px;
+      font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 4px;
+      background: var(--gray-100); color: var(--gray-600);
+    }
+    .service-pill.green { background: var(--green-100); color: var(--green-700); }
+    .service-pill.blue { background: #dbeafe; color: var(--blue-600); }
+    .service-pill.red { background: #fee2e2; color: #b91c1c; }
+
+    /* TRUST */
+    .trust-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1px; margin: 44px 0;
+      background: var(--gray-200); border-radius: var(--radius); overflow: hidden;
+    }
+    .trust-stat { text-align: center; padding: 28px 16px; background: var(--white); }
+    .trust-stat .number {
+      font-family: 'Fraunces', serif; font-size: 2.4rem;
+      color: var(--green-700); font-weight: 700; line-height: 1;
+    }
+    .trust-stat .label { font-size: .8rem; color: var(--gray-500); margin-top: 6px; }
+    .certs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 52px; align-items: center; }
+    .cert-tag {
+      font-size: .78rem; font-weight: 500; padding: 5px 12px; border-radius: 4px;
+      background: var(--gray-100); color: var(--gray-600); border: 1px solid var(--gray-200);
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px; margin-top: 44px;
+    }
+    .testimonial {
+      background: var(--white); border-radius: var(--radius);
+      padding: 26px; border: 1px solid var(--gray-200);
+    }
+    .stars { color: #f59e0b; font-size: .9rem; letter-spacing: 1px; margin-bottom: 12px; }
+    .testimonial p { font-size: .9rem; color: var(--gray-600); line-height: 1.7; margin-bottom: 18px; font-weight: 300; }
+    .testimonial-author { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--green-100); display: grid; place-items: center;
+      color: var(--green-700); font-weight: 700; font-size: .82rem; flex-shrink: 0;
+    }
+    .testimonial-author .name { font-size: .86rem; font-weight: 600; color: var(--green-900); }
+    .testimonial-author .pet { font-size: .77rem; color: var(--gray-500); }
+
+    /* CTA BANNER */
+    .cta-banner {
+      background: var(--green-900); color: white; text-align: center;
+      border-radius: var(--radius); padding: 60px 28px;
+      position: relative; overflow: hidden;
+    }
+    .cta-banner::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(34,197,94,.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-banner h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); margin-bottom: 12px; }
+    .cta-banner > p { opacity: .7; max-width: 460px; margin: 0 auto 32px; line-height: 1.75; font-weight: 300; font-size: .97rem; }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; position: relative; z-index: 1; }
+    .cta-note { font-size: .76rem; opacity: .4; margin-top: 18px; }
+
+    /* LOCATION */
+    .location { background: var(--gray-50); }
+    .location-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 44px; }
+    @media(min-width: 640px) { .location-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+    .map-placeholder {
+      background: var(--gray-100); border-radius: var(--radius); height: 300px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; color: var(--gray-500);
+      border: 1.5px dashed var(--gray-300, #d1d5db);
+      font-size: .87rem; text-align: center; padding: 20px;
+    }
+    .map-placeholder p { font-size: .8rem; opacity: .6; max-width: 220px; line-height: 1.5; }
+    .info-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 28px; border: 1px solid var(--gray-200);
+    }
+    .info-row {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 0; border-bottom: 1px solid var(--gray-100);
+    }
+    .info-row:last-of-type { border-bottom: none; padding-bottom: 4px; }
+    .info-icon-wrap {
+      width: 32px; height: 32px; border-radius: var(--radius-sm);
+      background: var(--green-50); display: grid; place-items: center; flex-shrink: 0;
+      color: var(--green-700);
+    }
+    .row-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--gray-500); margin-bottom: 3px; }
+    .row-value { font-size: .9rem; color: var(--gray-800); line-height: 1.55; }
+    .row-value a { color: var(--green-700); font-weight: 600; }
+    .row-value a.wa { color: var(--whatsapp); }
+    .emergency-inline { font-size: .8rem; font-weight: 600; color: #b91c1c; display: inline-block; margin-top: 4px; }
+
+    /* FOOTER */
+    footer { background: var(--green-900); color: rgba(255,255,255,.5); padding: 44px 24px 28px; }
+    .footer-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    footer .brand { font-family: 'Fraunces', serif; font-size: 1.4rem; color: white; margin-bottom: 8px; }
+    footer .tagline { font-size: .86rem; margin-bottom: 24px; line-height: 1.6; }
+    footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-bottom: 28px; }
+    footer .footer-links a { font-size: .83rem; color: rgba(255,255,255,.4); transition: color .2s; }
+    footer .footer-links a:hover { color: rgba(255,255,255,.85); }
+    footer .copy { font-size: .76rem; opacity: .3; }
+
+    /* FLOATING WA */
+    .fab-wa {
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      width: 54px; height: 54px; border-radius: 50%;
+      background: var(--whatsapp); color: white;
+      display: grid; place-items: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.45);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .fab-wa:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(37,211,102,.6); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    .fade-up { animation: fadeUp .65s ease both; }
+    .d1 { animation-delay: .1s; }
+    .d2 { animation-delay: .22s; }
+    .d3 { animation-delay: .34s; }
+    .d4 { animation-delay: .46s; }
+
+    @media(max-width: 560px) {
+      .nav-phone { display: none; }
+      .topbar { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <span>Av. Mascotas Felices 142, Col. Jardines, CDMX</span>
+    <span>Lun–Sáb <strong>8am–8pm</strong> · Dom <strong>9am–3pm</strong></span>
+    <span>Urgencias <strong>24/7</strong> — <a href="tel:5512345678">55 1234-5678</a></span>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="nav-brand">Vet<em>Vida</em></div>
+    <div class="nav-right">
+      <div class="nav-phone"><a href="tel:5512345678">55 1234-5678</a></div>
+      <a href="https://wa.me/5512345678?text=Hola%2C%20quiero%20agendar%20una%20cita" class="btn btn-ghost btn-sm">WhatsApp</a>
+      <a href="#cita" class="btn btn-primary btn-sm">Agendar cita</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-eyebrow fade-up">Veterinarios certificados · 15 años de experiencia</span>
+      <h1 class="fade-up d1">Tu mascota merece<br><em>lo mejor</em> en salud</h1>
+      <p class="fade-up d2">
+        Médicos especializados, tecnología de diagnóstico avanzado y el cuidado que tu compañero de vida merece — todo en un solo lugar.
+      </p>
+      <div class="hero-ctas fade-up d3">
+        <a href="#cita" class="btn btn-primary btn-lg">Agendar cita</a>
+        <a href="https://wa.me/5512345678?text=Hola%2C%20tengo%20una%20consulta" class="btn btn-whatsapp btn-lg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.948-1.42A9.944 9.944 0 0011.999 22C17.522 22 22 17.523 22 12S17.522 2 11.999 2zm0 18c-1.71 0-3.306-.468-4.67-1.281l-.335-.198-3.465.995.945-3.374-.218-.349A8 8 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.588 8-7.999 8z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <div class="hero-image-wrapper fade-up d4">
+        <div class="hero-image-placeholder">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <p>Foto sugerida: veterinario con mascota en consulta, luz natural, tono cálido</p>
+        </div>
+        <div class="floating-badge">
+          <span class="dot"></span>
+          Consultas disponibles hoy
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="servicios">
+    <div class="section-inner">
+      <span class="section-label">Nuestros servicios</span>
+      <h2 class="section-title">Todo lo que tu mascota<br>necesita, en un solo lugar</h2>
+      <p class="section-sub">Desde revisiones de rutina hasta procedimientos especializados — atendemos a tu compañero en cada etapa de su vida.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-num">01</span>
+          <h3>Vacunación</h3>
+          <p>Plan de vacunación personalizado para perros, gatos y pequeñas especies. Protección desde cachorro hasta adulto mayor.</p>
+          <span class="service-pill green">Preventivo</span>
+        </div>
+        <div class="service-card">
+          <span class="service-num">02</span>
+          <h3>Consulta general</h3>
+          <p>Revisión completa con médicos certificados. Diagnóstico preciso, tratamiento efectivo y seguimiento personalizado.</p>
+          <span class="service-pill blue">Diagnóstico</span>
+        </div>
+        <div class="service-card">
+          <span class="service-num">03</span>
+          <h3>Cirugías</h3>
+          <p>Quirófano equipado con tecnología de punta. Esterilización, procedimientos ortopédicos y cirugía de tejidos blandos.</p>
+          <span class="service-pill">Especializado</span>
+        </div>
+        <div class="service-card">
+          <span class="service-num">04</span>
+          <h3>Urgencias 24/7</h3>
+          <p>Atención de emergencias disponible todo el día, todos los días. Tu mascota nunca esperará cuando más lo necesite.</p>
+          <span class="service-pill red">Urgente</span>
+        </div>
+        <div class="service-card">
+          <span class="service-num">05</span>
+          <h3>Odontología</h3>
+          <p>Limpieza dental, extracciones y tratamiento periodontal. Una boca sana es el reflejo de una mascota feliz.</p>
+          <span class="service-pill">Especialidad</span>
+        </div>
+        <div class="service-card">
+          <span class="service-num">06</span>
+          <h3>Laboratorio</h3>
+          <p>Análisis de sangre, orina y cultivos el mismo día. Resultados rápidos para un diagnóstico oportuno.</p>
+          <span class="service-pill green">Diagnóstico</span>
+        </div>
+        <div class="service-card">
+          <span class="service-num">07</span>
+          <h3>Estética y grooming</h3>
+          <p>Baño, corte y estilismo con productos hipoalergénicos. Tu mascota sale impecable y con buen ánimo.</p>
+          <span class="service-pill blue">Bienestar</span>
+        </div>
+        <div class="service-card">
+          <span class="service-num">08</span>
+          <h3>Hospitalización</h3>
+          <p>Internamiento con monitoreo constante y cuidados especializados para una recuperación segura y tranquila.</p>
+          <span class="service-pill">Cuidado</span>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:40px;">
+        <a href="#cita" class="btn btn-primary btn-lg">Agendar una consulta</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section id="confianza">
+    <div class="section-inner">
+      <span class="section-label">Por qué elegirnos</span>
+      <h2 class="section-title">15 años siendo la veterinaria<br>de confianza de tu colonia</h2>
+      <p class="section-sub">Más de 12,000 mascotas atendidas respaldan nuestro compromiso. No somos solo una clínica — somos parte de tu familia.</p>
+      <div class="trust-grid">
+        <div class="trust-stat"><div class="number">15+</div><div class="label">Años de experiencia</div></div>
+        <div class="trust-stat"><div class="number">12k</div><div class="label">Mascotas atendidas</div></div>
+        <div class="trust-stat"><div class="number">98%</div><div class="label">Clientes satisfechos</div></div>
+        <div class="trust-stat"><div class="number">8</div><div class="label">Médicos certificados</div></div>
+        <div class="trust-stat"><div class="number">24/7</div><div class="label">Urgencias</div></div>
+      </div>
+      <div class="certs">
+        <span class="cert-tag">UNAM Medicina Veterinaria</span>
+        <span class="cert-tag">ISO 9001 Laboratorio</span>
+        <span class="cert-tag">5 estrellas Google</span>
+        <span class="cert-tag">Colegio de Médicos Veterinarios</span>
+      </div>
+      <p style="font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-500);margin-bottom:16px;">Lo que dicen nuestros clientes</p>
+      <div class="testimonials">
+        <div class="testimonial">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Mi perro Tobi necesitó cirugía de emergencia y el equipo de VetVida fue increíble. Lo trataron con tanto cuidado que me quedé tranquila desde el primer momento."</p>
+          <div class="testimonial-author">
+            <div class="avatar">MR</div>
+            <div><div class="name">María R.</div><div class="pet">Mamá de Tobi, Golden Retriever</div></div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Llevé a mi gatita Luna para vacunación y quedé encantada. El Dr. Ramírez nos explicó todo paso a paso, los precios son justos y las instalaciones impecables."</p>
+          <div class="testimonial-author">
+            <div class="avatar">AL</div>
+            <div><div class="name">Andrea L.</div><div class="pet">Mamá de Luna, Siamés</div></div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Mis 3 perros vienen aquí desde hace 8 años. Siempre los recuerdan por nombre, hacen seguimiento después de cada consulta y el equipo realmente se preocupa."</p>
+          <div class="testimonial-author">
+            <div class="avatar">JM</div>
+            <div><div class="name">Jorge M.</div><div class="pet">Papá de Max, Coco y Luna</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section style="padding:20px 24px 80px;">
+    <div class="cta-banner" id="cita">
+      <h2>Primera consulta con 20% de descuento</h2>
+      <p>Para nuevos pacientes. Sin compromiso — trae a tu mascota y nosotros hacemos el resto.</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/5512345678?text=Hola%2C%20quiero%20agendar%20mi%20primera%20cita" class="btn btn-whatsapp btn-lg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.948-1.42A9.944 9.944 0 0011.999 22C17.522 22 22 17.523 22 12S17.522 2 11.999 2zm0 18c-1.71 0-3.306-.468-4.67-1.281l-.335-.198-3.465.995.945-3.374-.218-.349A8 8 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.588 8-7.999 8z"/></svg>
+          Agendar por WhatsApp
+        </a>
+        <a href="tel:5512345678" class="btn btn-lg" style="background:rgba(255,255,255,.1);color:white;border:1.5px solid rgba(255,255,255,.25);">Llamar ahora</a>
+      </div>
+      <p class="cta-note">Urgencias 24/7 · Sin cita para emergencias</p>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location" id="ubicacion">
+    <div class="section-inner">
+      <span class="section-label">Dónde encontrarnos</span>
+      <h2 class="section-title">Estamos cerca de ti</h2>
+      <p class="section-sub">Zona accesible con estacionamiento disponible. Para urgencias, no necesitas cita previa.</p>
+      <div class="location-grid">
+        <div class="map-placeholder">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p>Reemplaza con &lt;iframe&gt; de Google Maps</p>
+          <a href="https://maps.google.com" class="btn btn-sm" style="background:var(--green-700);color:white;margin-top:6px;">Ver en Google Maps</a>
+        </div>
+        <div class="info-card">
+          <div class="info-row">
+            <div class="info-icon-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="row-label">Dirección</div>
+              <div class="row-value">Av. Mascotas Felices 142<br>Col. Jardines del Valle, CDMX</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div>
+              <div class="row-label">Horario</div>
+              <div class="row-value">
+                Lunes–Sábado: 8:00 am – 8:00 pm<br>
+                Domingo: 9:00 am – 3:00 pm<br>
+                <span class="emergency-inline">Urgencias: 24 horas</span>
+              </div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+            </div>
+            <div>
+              <div class="row-label">Teléfono</div>
+              <div class="row-value"><a href="tel:5512345678">55 1234-5678</a></div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.948-1.42A9.944 9.944 0 0011.999 22C17.522 22 22 17.523 22 12S17.522 2 11.999 2zm0 18c-1.71 0-3.306-.468-4.67-1.281l-.335-.198-3.465.995.945-3.374-.218-.349A8 8 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.588 8-7.999 8z"/></svg>
+            </div>
+            <div>
+              <div class="row-label">WhatsApp</div>
+              <div class="row-value"><a class="wa" href="https://wa.me/5512345678">55 1234-5678</a></div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+            </div>
+            <div>
+              <div class="row-label">Correo</div>
+              <div class="row-value">contacto@vetvida.mx</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="brand">VetVida</div>
+      <p class="tagline">Cuidando la salud y felicidad de tu mascota desde 2009.</p>
+      <nav class="footer-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#confianza">Nosotros</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#cita">Agendar cita</a>
+        <a href="tel:5512345678">Contacto</a>
+      </nav>
+      <p class="copy">© 2025 VetVida. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/5512345678?text=Hola%2C%20quiero%20información" class="fab-wa" title="WhatsApp" aria-label="Contactar por WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.948-1.42A9.944 9.944 0 0011.999 22C17.522 22 22 17.523 22 12S17.522 2 11.999 2zm0 18c-1.71 0-3.306-.468-4.67-1.281l-.335-.198-3.465.995.945-3.374-.218-.349A8 8 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.588 8-7.999 8z"/></svg>
+  </a>
+
+</body>
+</html>
